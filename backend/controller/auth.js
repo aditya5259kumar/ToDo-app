@@ -49,7 +49,7 @@ module.exports = {
 
       const token = jwt.sign(
         { id: user.id, email: user.email },
-        process.env.JWT_SECRET
+        process.env.JWT_SECRET,
       );
 
       return helper.success(res, "user created successfully", { token }, 201);
@@ -75,7 +75,7 @@ module.exports = {
 
       const token = jwt.sign(
         { id: emailcheck.id, email: emailcheck.email },
-        process.env.JWT_SECRET
+        process.env.JWT_SECRET,
       );
 
       return helper.success(res, "logged in successfully.", { token }, 200);
@@ -180,7 +180,7 @@ module.exports = {
         },
         {
           where: { userId },
-        }
+        },
       );
 
       return helper.success(res, "Todo updated", todo, 200);
@@ -212,6 +212,16 @@ module.exports = {
     } catch (error) {
       console.log(error);
       return helper.error(res, "Something went wrong", {}, 500);
+    }
+  },
+
+  // ------------- heath --------------
+  healthRoute: async (req, res) => {
+    try {
+      return helper.success(res, "backend is running.", 200);
+    } catch (error) {
+      console.log(error);
+      return helper.error(res, "Oops something went wrong!", error);
     }
   },
 };

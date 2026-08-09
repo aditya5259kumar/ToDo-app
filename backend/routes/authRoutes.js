@@ -23,4 +23,7 @@ router.get("/auth/get-todo", passport, Auth.getTodo);
 router.patch("/auth/update-todo/:id", passport, Auth.updateTodo);
 router.delete("/auth/delete-todo/:id", passport, Auth.deleteTodo);
 
+// ------------- health --------------
+router.get("/health", Auth.healthRoute);
+
 module.exports = router;
